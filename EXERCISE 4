@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Management System</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #1e88e5;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 900px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #1e88e5;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    input, select, textarea {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    button {
+      background-color: #1e88e5;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #1565c0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 25px;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #1e88e5;
+      color: white;
+    }
+
+    td {
+      color: #333;
+    }
+
+    .status {
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .status.Pending {
+      background-color: #ffe082;
+      color: #5d4037;
+    }
+
+    .status.Completed {
+      background-color: #81c784;
+      color: #1b5e20;
+    }
+
+    .status.Ongoing {
+      background-color: #64b5f6;
+      color: #0d47a1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Project Management System</header>
+
+  <div class="container">
+    <h2>Add New Project</h2>
+    <form id="projectForm">
+      <label for="projectName">Project Name:</label>
+      <input type="text" id="projectName" placeholder="Enter project name" required>
+
+      <label for="teamLead">Team Lead:</label>
+      <input type="text" id="teamLead" placeholder="Enter team lead name" required>
+
+      <label for="members">Team Members:</label>
+      <input type="text" id="members" placeholder="Enter member names (comma separated)" required>
+
+      <label for="deadline">Deadline:</label>
+      <input type="date" id="deadline" required>
+
+      <label for="status">Status:</label>
+      <select id="status" required>
+        <option value="">--Select Status--</option>
+        <option value="Pending">Pending</option>
+        <option value="Ongoing">Ongoing</option>
+        <option value="Completed">Completed</option>
+      </select>
+
+      <label for="description">Project Description:</label>
+      <textarea id="description" rows="3" placeholder="Enter short project description"></textarea>
+
+      <button type="submit">Add Project</button>
+    </form>
+
+    <h2>Project List</h2>
+    <table id="projectTable">
+      <thead>
+        <tr>
+          <th>Project Name</th>
+          <th>Team Lead</th>
+          <th>Members</th>
+          <th>Deadline</th>
+          <th>Status</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Project details will appear here -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    document.getElementById("projectForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("projectName").value;
+      const lead = document.getElementById("teamLead").value;
+      const members = document.getElementById("members").value;
+      const deadline = document.getElementById("deadline").value;
+      const status = document.getElementById("status").value;
+      const desc = document.getElementById("description").value;
+
+      const table = document.getElementById("projectTable").querySelector("tbody");
+      const row = table.insertRow();
+
+      row.insertCell(0).textContent = name;
+      row.insertCell(1).textContent = lead;
+      row.insertCell(2).textContent = members;
+      row.insertCell(3).textContent = deadline;
+      row.insertCell(4).innerHTML = `<span class="status ${status}">${status}</span>`;
+      row.insertCell(5).textContent = desc;
+
+      document.getElementById("projectForm").reset();
+    });
+  </script>
+
+</body>
+</html>
